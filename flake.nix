@@ -9,9 +9,12 @@
       { lib, ... }:
       {
         # extraDevPyPackages = [ "mim-solvers" ];
-        extraPyPackages = [ "pytest" ];
+        extraPyPackages = [
+          "mim-solver"
+          "pytest"
+        ];
         extraPackages = [ "colcon" ];
-        pyOverrideAttrs.mim-solvers = {
+        overrideAttrs.mim-solvers = {
           patches = [ ];
           src = lib.fileset.toSource {
             root = ./.;
